@@ -22,7 +22,8 @@ public struct ByXmlSerializer<T> : IByXmlSerializer
     void IByXmlSerializer.Write(XmlWriter xw) => Serializer.Serialize(xw, Value);
     internal static ByXmlSerializer<T> Deserialize(Stream s)
     {
-        return (T)Serializer.Deserialize(s)!;
+        using var reader = XmlReader.Create(s, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, IgnoreWhitespace = true });
+        return (T)Serializer.Deserialize(reader)!;
     }
 }
 
