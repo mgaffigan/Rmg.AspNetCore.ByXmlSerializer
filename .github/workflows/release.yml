@@ -10,6 +10,10 @@ jobs:
 
     runs-on: windows-latest
 
+    permissions:
+      contents: read
+      id-token: write # Required for NuGet trusted publishing (OIDC)
+
     steps:
     - uses: actions/checkout@v4
     - name: Setup .NET
@@ -17,6 +21,11 @@ jobs:
       with:
         dotnet-version: 8.0.x
     - name: Build Rmg.AspNetCore.ByXmlSerializer
-      run: dotnet pack Rmg.AspNetCore.ByXmlSerializer -c Release -p:Version=${{github.ref_name}}
+      run: dotnet pack Rmg.AspNetCore.ByXmlSerializer -c Release -o artifacts -p:Version=${{github.ref_name}}
+    - name: NuGet login (trusted publishing)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: mgaffigan
     - name: NugetPush Rmg.AspNetCore.ByXmlSerializer
-      run: dotnet nuget push -s https://www.nuget.org/api/v2/package --api-key ${{secrets.MG_NUGET_SECRET}} Rmg.AspNetCore.ByXmlSerializer/bin/Release/Rmg.AspNetCore.ByXmlSerializer.${{github.ref_name}}.nupkg
+      run: dotnet nuget push artifacts/Rmg.AspNetCore.ByXmlSerializer.${{github.ref_name}}.nupkg -s https://api.nuget.org/v3/index.json --api-key ${{steps.login.outputs.NUGET_API_KEY}}

@@ -8,7 +8,7 @@
     <Description>Library to allow mixed use of XmlSerializer, DataContractSerializer, and JsonSerializer in an ASP.Net Core WebAPI</Description>
     <PackageReadmeFile>Readme.md</PackageReadmeFile>
   </PropertyGroup>
-  <Import Project="..\assets\EsattoCSCommon.targets" />
+  <Import Project="..\Assets\EsattoCSCommon.targets" />
   
   <ItemGroup>
     <None Include="..\Readme.md" Link="Readme.md">
